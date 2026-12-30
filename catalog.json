@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "title": "Editorial English",
+  "version": "2026-12-30.1",
+  "generated_at": "2026-12-30",
+  "count": 5000,
+  "editorial_count": 189,
+  "wordnet_license": "WordNet 3.0 Copyright 2006 Princeton University; used under the WordNet license. See LICENSE-WORDNET.txt.",
+  "parts": [
+    "catalog-01.json",
+    "catalog-02.json",
+    "catalog-03.json",
+    "catalog-04.json",
+    "catalog-05.json"
+  ]
+}

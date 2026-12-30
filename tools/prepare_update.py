@@ -3,7 +3,7 @@
 This script never scrapes or republishes newspaper content. Provide independently
 written dictionary entries for distinct headwords verified in public coverage.
 """
-import argparse, datetime as dt, json, re, unicodedata, urllib.request
+import argparse, datetime as dt, json, re, unicodedata, urllib.request, hashlib
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -58,7 +58,7 @@ def main():
     p.add_argument("--out", required=True, type=Path, help="New empty directory for changed files only")
     args=p.parse_args()
     manifest=read(args.catalog,"catalog.json")
-    if not all(re.fullmatch(r"catalog-[0-9]{2}\.json", n) for n in manifest["parts"]):
+    if not all(re.fullmatch(r"catalog-[0-9]{2,3}\.json", n) for n in manifest["parts"]):
         raise ValueError("Unsupported shard name")
     shards=[read(args.catalog,n) for n in manifest["parts"]]
     seen=validate(manifest,shards)
@@ -85,13 +85,13 @@ def main():
         seen.add(k); accepted.append(e)
     print(json.dumps({"added":len(accepted),"duplicates_skipped":skipped,"new_total":manifest["count"]+len(accepted)},ensure_ascii=False))
     if not accepted: return
-    if manifest["count"]+len(accepted)>30000: raise ValueError("App catalog limit reached")
+    if manifest["count"]+len(accepted)>100000: raise ValueError("App catalog limit reached")
     if args.out.exists() and any(args.out.iterdir()): raise ValueError("Output directory must be empty")
     args.out.mkdir(parents=True,exist_ok=True)
     changed=set()
     for e in accepted:
         if len(shards[-1])>=1000:
-            if len(shards)>=40: raise ValueError("App shard limit reached")
+            if len(shards)>=120: raise ValueError("App shard limit reached")
             name=f"catalog-{len(shards)+1:02d}.json"
             if name in manifest["parts"]: raise ValueError("Existing shard name collision")
             manifest["parts"].append(name)
@@ -103,7 +103,10 @@ def main():
     manifest["generated_at"]=now.date().isoformat()
     manifest["version"]=now.strftime("%Y-%m-%d.%H%M%S")
     validate(manifest,shards)
-    for i in sorted(changed): write(args.out/manifest["parts"][i],shards[i])
+    for i in sorted(changed):
+        name=manifest["parts"][i]
+        write(args.out/name,shards[i])
+        manifest.setdefault("part_hashes",{})[name]=hashlib.sha256((args.out/name).read_bytes()).hexdigest()
     write(args.out/"catalog.json",manifest)
 
 if __name__=="__main__": main()

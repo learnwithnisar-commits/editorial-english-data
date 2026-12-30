@@ -1,19 +1,22 @@
 # Editorial English — public learning data
 
-Free educational vocabulary for CSS and PMS aspirants. Independent project; not affiliated with a newspaper or publisher.
+Independent vocabulary-learning data for CSS/PMS aspirants. Not affiliated with Dawn or any publisher. Newspaper articles and passages are not reproduced.
 
-## Catalog
-- 5,000 unique English headwords.
-- 189 independently written editorial-learning entries with Urdu meanings.
-- 44 editorial entries link to public newspaper pages where the term or an inflected form appeared.
-- General entries use the licensed WordNet 3.0 database.
-- Every headword has a definition, synonym and example. Direct antonyms are supplied where recorded for the sense; an explicit note is shown otherwise.
+## Current catalog (30 December 2026)
+- 30,000 unique English headwords; all previous 5,000 entries preserved, 25,000 newly added.
+- 189 independently written editorial-learning entries with Urdu meanings; 44 link to newspaper pages where the term or its inflected form appeared.
+- General vocabulary definitions and sense-specific synonyms come from WordNet 3.0, used under its license. All entries have definitions and synonyms. Direct antonyms are recorded when available (2,373 entries); missing direct antonyms and Urdu translations are not invented.
+- The expansion contains 6,416 WordNet usage examples/phrases, 13,857 Tatoeba sentence matches (5,911 with definition/synonym token overlap, 7,946 keyword matches), and 4,727 explicitly labeled definition-based usage notes (not attested examples). Sentence-to-sense matches have not been manually reviewed. These are not 30,000 words verified against Dawn.
 
-No newspaper article passages are reproduced. See LICENSE-WORDNET.txt for copyright and licensing.
+## Live schema 2
+Manifest: https://raw.githubusercontent.com/learnwithnisar-commits/editorial-english-data/main/catalog.json
+The manifest lists 30 numbered JSON shards, count, version, source credits and SHA-256 hashes. The app reads online and verifies count/uniqueness. Version 1.1 supports up to 100,000 headwords and 120 shards, allowing continued daily updates. Existing version 1.0 is limited to 30,000 words.
 
-## Live JSON
-Use https://raw.githubusercontent.com/learnwithnisar-commits/editorial-english-data/main/catalog.json as the manifest. Schema 2 lists five JSON shards, catalog-01.json through catalog-05.json. Each is an array of entries; the manifest specifies the total count and version. To update, publish changed shards and matching manifest together in one commit where possible. The app fetches current data online and checks count and uniqueness; no offline dictionary is bundled.
+To add verified original editorial-learning entries, run tools/prepare_update.py against a pinned current catalog, then publish the changed shards and manifest in one atomic Git commit. The script normalizes duplicate keys and computes hashes. Never overwrite old entries or make up examples/antonyms. The expansion generator tools/expand_catalog.py uses original WordNet 3.0 files and Tatoeba exports; input data are licensed independently. The app does not host user accounts or payments.
 
-This public repo contains learning data only. It does not process user data, serve ads, or handle payments. Public hosting has platform limits and policies.
+## Source licenses
+- WordNet 3.0 Copyright 2006 Princeton University. See LICENSE-WORDNET.txt. George A. Miller (1995), WordNet: A Lexical Database for English, Communications of the ACM 38(11), 39–41. https://wordnet.princeton.edu/license-and-commercial-use
+- Tatoeba example sentences: CC0 1.0 or CC BY 2.0 France. See LICENSE-TATOEBA.md; author, source sentence URL and license are attached to credited examples.
+- Original editorial entries use independently written definitions, translations and examples.
 
-Citation: George A. Miller (1995), WordNet: A Lexical Database for English. Communications of the ACM, 38(11), 39–41. WordNet 3.0 Copyright 2006 Princeton University. https://wordnet.princeton.edu/license-and-commercial-use
+Standard public hosting limits and policies apply.
